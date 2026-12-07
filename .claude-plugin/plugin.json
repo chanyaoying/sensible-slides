@@ -1,0 +1,9 @@
+{
+  "name": "sensible-slides",
+  "version": "0.1.0",
+  "description": "Sensible presentation decks: brief, research, storyline, design system, build, render-and-check, internal-consistency check, review. Editable PowerPoint via DeckCraft, or HTML",
+  "author": { "name": "chanyaoying" },
+  "repository": "https://github.com/chanyaoying/sensible-slides",
+  "license": "MIT",
+  "keywords": ["slides", "presentation", "deck", "pptx", "powerpoint", "html", "deckcraft", "vectorcraft", "photocraft", "design", "anti-slop"]
+}

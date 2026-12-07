@@ -1,0 +1,56 @@
+{
+ "cover": {
+  "file": "Cycling paths in Singapore 20250817 154735.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cycling_paths_in_Singapore_20250817_154735.jpg",
+  "artist": "ZKang123",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 4000,
+  "h": 3000
+ },
+ "viaduct": {
+  "file": "Tampines Park Connector South-West of Tampines MRT station.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tampines_Park_Connector_South-West_of_Tampines_MRT_station.jpg",
+  "artist": "Kevin Wong",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 4032,
+  "h": 3024
+ },
+ "night": {
+  "file": "Cycling paths in Singapore 20250813 212331.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cycling_paths_in_Singapore_20250813_212331.jpg",
+  "artist": "ZKang123",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 4000,
+  "h": 3000
+ },
+ "road": {
+  "file": "An elderly cyclist cycles past a historic building.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:An_elderly_cyclist_cycles_past_a_historic_building.jpg",
+  "artist": "Rogbeer",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 4000,
+  "h": 2256
+ },
+ "woodlands": {
+  "file": "Woodlands Park Connector, facing eastward, near Marsiling MRT Station.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodlands_Park_Connector,_facing_eastward,_near_Marsiling_MRT_Station.jpg",
+  "artist": "Wzhkevin",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 4032,
+  "h": 3024
+ },
+ "sunset": {
+  "file": "Cyclist shooting photos of the sunset.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyclist_shooting_photos_of_the_sunset.jpg",
+  "artist": "Xyphoto0107",
+  "license": "CC BY-SA 4.0",
+  "licenseurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "w": 6000,
+  "h": 4000
+ }
+}
