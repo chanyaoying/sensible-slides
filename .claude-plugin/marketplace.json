@@ -1,0 +1,13 @@
+{
+  "name": "sensible-slides",
+  "owner": { "name": "chanyaoying" },
+  "metadata": { "description": "The sensible-slides skill for making presentation decks" },
+  "plugins": [
+    {
+      "name": "sensible-slides",
+      "version": "0.1.0",
+      "source": "./",
+      "description": "Sensible presentation decks with consistency checks, as editable PowerPoint (DeckCraft) or HTML"
+    }
+  ]
+}

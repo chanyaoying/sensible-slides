@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK TITLE</title>
+<style>
+/* ---- Fonts: ship files in assets/fonts/ (preferred) or link a font CDN. Replace with DECK.md faces. ---- */
+/* @font-face { font-family: "Display"; src: url("assets/fonts/Display.woff2") format("woff2"); font-weight: 600; font-display: block; } */
+
+/* ---- Tokens: copy from DECK.md ---- */
+:root {
+  --surface: #F4F1EA;      /* dominant */
+  --surface-2: #E6E0D4;    /* secondary */
+  --ink: #1E1E1C;          /* text on surface */
+  --muted: #6B675F;
+  --accent: #B5472B;       /* ONE job: see DECK.md */
+  /* REPLACE both with the DECK.md faces (+ fallbacks). The defaults below are only so the file renders. */
+  --display: "DISPLAY FACE", Georgia, serif;
+  --body: "BODY FACE", system-ui, sans-serif;
+  --fs-hero: 200px; --fs-h1: 76px; --fs-h2: 52px; --fs-body: 36px; --fs-label: 24px;
+  --pad-x: 96px; --pad-y: 64px;
+}
+
+/* ---- Stage: fixed 1920x1080 slides scaled to the window ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+        transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
+         padding: var(--pad-y) var(--pad-x); background: var(--surface); color: var(--ink);
+         font-family: var(--body); font-size: var(--fs-body); line-height: 1.4;
+         visibility: hidden; opacity: 0; transition: opacity .35s ease; }
+.slide.active { visibility: visible; opacity: 1; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; margin: 0; line-height: 1.05; }
+h1 { font-size: var(--fs-h1); } h2 { font-size: var(--fs-h2); }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.label { font-size: var(--fs-label); letter-spacing: .02em; }
+.source { position: absolute; left: var(--pad-x); bottom: 40px; font-size: 22px; color: var(--muted); }
+.notes { display: none; }
+body.show-notes .slide.active .notes { display: block; position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 24px var(--pad-x); background: rgba(0,0,0,.85); color: #fff; font-size: 28px; }
+
+/* Reveal: add class="r" (and style="--d:120ms") to blocks that should appear in order */
+.slide .r { opacity: 0; transform: translateY(14px); transition: opacity .5s ease var(--d, 0ms), transform .5s ease var(--d, 0ms); }
+.slide.active .r { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .slide, .slide .r { transition: none; transform: none; } }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; background: none; }
+  .deck { position: static; transform: none !important; }
+  .slide { position: relative; visibility: visible; opacity: 1; page-break-after: always; }
+  .slide .r { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <section class="slide" data-title="Cover">
+    <h1 style="position:absolute; left:var(--pad-x); bottom:220px; width:1100px;">A headline that states the point</h1>
+    <p class="label muted" style="position:absolute; left:var(--pad-x); bottom:150px;">Audience · Date</p>
+    <aside class="notes">What the speaker says on this slide.</aside>
+  </section>
+
+  <section class="slide" data-title="Big number">
+    <h2>One sentence that tells the audience what the number means</h2>
+    <p class="r" style="font-family:var(--display); font-size:var(--fs-hero); color:var(--accent); margin-top:80px; --d:150ms">−20%</p>
+    <p class="source">Source: name of the source, year</p>
+    <aside class="notes">Detail that does not belong on the slide.</aside>
+  </section>
+
+</main>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  let i = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  function go(n, push = true) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    if (push) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fromHash() { const n = parseInt(location.hash.slice(1), 10); go(Number.isFinite(n) ? n - 1 : 0, false); }
+
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', e => {
+    if (e.target.closest('a, button, input, select, textarea, label')) return;
+    go(e.clientX > innerWidth / 2 ? i + 1 : i - 1);
+  });
+  let x0 = null;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+  });
+  addEventListener('hashchange', fromHash);
+  addEventListener('resize', fit);
+  fit();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fromHash);
+  window.__deck = { go, count: () => slides.length, current: () => i };
+})();
+</script>
+</body>
+</html>
